@@ -1,0 +1,24 @@
+Query: artist == "Beatles"
+AST: (artist == "Beatles")
+
+Query: year == 1965
+AST: (year == 1965)
+
+Query: artist == "Beatles" and year == 1965
+AST: ((artist == "Beatles") and (year == 1965))
+
+Query: artist == "Beatles" or year <= 1990
+AST: ((artist == "Beatles") or (year <= 1990))
+
+Query: not artist == "Beatles"
+AST: (not (artist == "Beatles"))
+
+Query: genre in ("rock", "jazz")
+AST: (genre in ("rock", "jazz"))
+
+Query: genre in ("rock", "jazz") or year <= 1990 and not artist == "Beatles"
+AST: ((genre in ("rock", "jazz")) or ((year <= 1990) and (not (artist == "Beatles"))))
+
+Query: (year <= 1990 or artist == "Beatles") and year > 1960
+AST: (((year <= 1990) or (artist == "Beatles")) and (year > 1960))
+
